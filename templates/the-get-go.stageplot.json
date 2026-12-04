@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "id": "the-get-go",
+  "name": "The Get Go – standard rig",
+  "band": "The Get Go",
+  "contact": "thegetgo.band24@gmail.com",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "stage": {
+    "widthM": 6,
+    "depthM": 4
+  },
+  "options": [
+    {
+      "id": "kit",
+      "label": "Kit",
+      "kind": "choice",
+      "choices": [
+        {
+          "id": "electric",
+          "label": "Electric"
+        },
+        {
+          "id": "acoustic",
+          "label": "Acoustic"
+        }
+      ]
+    },
+    {
+      "id": "backline",
+      "label": "Backline",
+      "kind": "choice",
+      "choices": [
+        {
+          "id": "amps",
+          "label": "Amps"
+        },
+        {
+          "id": "di",
+          "label": "DI only"
+        }
+      ]
+    },
+    {
+      "id": "extraDrumMics",
+      "label": "Extra drum mics",
+      "kind": "toggle"
+    },
+    {
+      "id": "ali",
+      "label": "Guest vocal: Ali",
+      "kind": "toggle"
+    }
+  ],
+  "show": {
+    "picks": {
+      "kit": "electric",
+      "backline": "amps",
+      "extraDrumMics": false,
+      "ali": false
+    },
+    "groups": {
+      "instruments": true,
+      "mics": true,
+      "mixer": false,
+      "outputs": false,
+      "connectors": false
+    },
+    "monitors": true
+  },
+  "items": [
+    {
+      "id": "riser",
+      "type": "riser",
+      "label": "Drum riser",
+      "x": 3.0,
+      "y": 1.1,
+      "rotation": 0,
+      "w": 2.4,
+      "h": 2.0
+    },
+    {
+      "id": "kit-electric",
+      "type": "drum-kit",
+      "label": "Electric kit",
+      "person": "SHANE – drums, BV",
+      "x": 3.0,
+      "y": 1.1,
+      "rotation": 0,
+      "w": 1.6,
+      "h": 1.4,
+      "when": [
+        {
+          "option": "kit",
+          "is": "electric"
+        }
+      ]
+    },
+    {
+      "id": "kit-acoustic",
+      "type": "drum-kit",
+      "label": "Acoustic kit",
+      "person": "SHANE – drums, BV",
+      "x": 3.0,
+      "y": 1.1,
+      "rotation": 0,
+      "w": 1.6,
+      "h": 1.4,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        }
+      ]
+    },
+    {
+      "id": "spd",
+      "type": "sample-pad",
+      "label": "SPD-SX",
+      "x": 4.0,
+      "y": 1.4,
+      "rotation": 0,
+      "w": 0.4,
+      "h": 0.3
+    },
+    {
+      "id": "mic-shane",
+      "type": "vocal-mic",
+      "label": "Shane BV",
+      "x": 3.0,
+      "y": 2.0,
+      "rotation": 0,
+      "w": 0.3,
+      "h": 0.3
+    },
+    {
+      "id": "hp-shane",
+      "type": "headphone-amp",
+      "label": "Shane headphone amp",
+      "x": 3.8,
+      "y": 1.9,
+      "rotation": 0,
+      "w": 0.15,
+      "h": 0.1
+    },
+    {
+      "id": "mic-kick",
+      "type": "instrument-mic",
+      "label": "Kick",
+      "x": 3.0,
+      "y": 1.7,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        }
+      ]
+    },
+    {
+      "id": "mic-snare",
+      "type": "instrument-mic",
+      "label": "Snare",
+      "x": 2.6,
+      "y": 1.35,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        }
+      ]
+    },
+    {
+      "id": "mic-oh-l",
+      "type": "instrument-mic",
+      "label": "OH L",
+      "x": 2.4,
+      "y": 0.6,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        }
+      ]
+    },
+    {
+      "id": "mic-oh-r",
+      "type": "instrument-mic",
+      "label": "OH R",
+      "x": 3.6,
+      "y": 0.6,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        }
+      ]
+    },
+    {
+      "id": "mic-tom1",
+      "type": "instrument-mic",
+      "label": "Tom 1",
+      "x": 2.85,
+      "y": 0.9,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        },
+        {
+          "option": "extraDrumMics",
+          "is": true
+        }
+      ]
+    },
+    {
+      "id": "mic-tom2",
+      "type": "instrument-mic",
+      "label": "Floor tom",
+      "x": 3.5,
+      "y": 1.25,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        },
+        {
+          "option": "extraDrumMics",
+          "is": true
+        }
+      ]
+    },
+    {
+      "id": "mic-hihat",
+      "type": "instrument-mic",
+      "label": "Hi-hat",
+      "x": 2.3,
+      "y": 1.25,
+      "rotation": 0,
+      "w": 0.25,
+      "h": 0.25,
+      "when": [
+        {
+          "option": "kit",
+          "is": "acoustic"
+        },
+        {
+          "option": "extraDrumMics",
+          "is": true
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "type": "bass",
+      "label": "Bass",
+      "person": "SIMMO – bass, BV",
+      "x": 1.2,
+      "y": 2.55,
+      "rotation": 0,
+      "w": 0.4,
+      "h": 1.2
+    },
+    {
+      "id": "pb-simmo",
+      "type": "pedal-board",
+      "label": "Bass pedal board",
+      "x": 1.2,
+      "y": 3.0,
+      "rotation": 0,
+      "w": 0.7,
+      "h": 0.35
+    },
+    {
+      "id": "amp-bass",
+      "type": "bass-amp",
+      "label": "Bass amp",
+      "x": 1.2,
+      "y": 0.6,
+      "rotation": 0,
+      "w": 0.6,
+      "h": 0.5,
+      "when": [
+        {
+          "option": "backline",
+          "is": "amps"
+        }
+      ]
+    },
+    {
+      "id": "mic-simmo",
+      "type": "vocal-mic",
+      "label": "Simmo BV",
+      "x": 1.2,
+      "y": 3.45,
+      "rotation": 0,
+      "w": 0.3,
+      "h": 0.3
+    },
+    {
+      "id": "guitar",
+      "type": "guitar",
+      "label": "Guitar",
+      "person": "HENDO – guitar, BV",
+      "x": 4.8,
+      "y": 2.55,
+      "rotation": 0,
+      "w": 0.4,
+      "h": 1.0
+    },
+    {
+      "id": "pb-hendo",
+      "type": "pedal-board",
+      "label": "Guitar pedal board",
+      "x": 4.8,
+      "y": 3.0,
+      "rotation": 0,
+      "w": 0.7,
+      "h": 0.35
+    },
+    {
+      "id": "amp-guitar",
+      "type": "guitar-amp",
+      "label": "Guitar amp",
+      "x": 4.8,
+      "y": 0.6,
+      "rotation": 0,
+      "w": 0.7,
+      "h": 0.3,
+      "when": [
+        {
+          "option": "backline",
+          "is": "amps"
+        }
+      ]
+    },
+    {
+      "id": "mic-hendo",
+      "type": "vocal-mic",
+      "label": "Hendo BV",
+      "x": 4.8,
+      "y": 3.45,
+      "rotation": 0,
+      "w": 0.3,
+      "h": 0.3
+    },
+    {
+      "id": "mic-scott",
+      "type": "vocal-mic",
+      "label": "Scott lead vox",
+      "person": "SCOTT – lead vox",
+      "x": 3.0,
+      "y": 3.5,
+      "rotation": 0,
+      "w": 0.3,
+      "h": 0.3
+    },
+    {
+      "id": "mic-ali",
+      "type": "vocal-mic",
+      "label": "Ali guest vox",
+      "person": "ALI – guest vox",
+      "x": 2.1,
+      "y": 3.5,
+      "rotation": 0,
+      "w": 0.3,
+      "h": 0.3,
+      "when": [
+        {
+          "option": "ali",
+          "is": true
+        }
+      ]
+    },
+    {
+      "id": "mixer",
+      "type": "mixer",
+      "label": "Ui24R",
+      "x": 5.5,
+      "y": 0.4,
+      "rotation": 0,
+      "w": 0.6,
+      "h": 0.4
+    },
+    {
+      "id": "power-back",
+      "type": "power-drop",
+      "label": "Power",
+      "x": 3.0,
+      "y": 0.15,
+      "rotation": 0,
+      "w": 0.2,
+      "h": 0.2
+    }
+  ],
+  "inputs": [
+    {
+      "id": "in-scott",
+      "order": 10,
+      "itemId": "mic-scott",
+      "source": "Scott – lead vocal",
+      "micOrDi": "Vocal mic",
+      "stand": "Tall boom",
+      "phantom": false,
+      "patchName": "SCOTT"
+    },
+    {
+      "id": "in-ali",
+      "order": 15,
+      "itemId": "mic-ali",
+      "source": "Ali – guest vocal",
+      "micOrDi": "Vocal mic",
+      "stand": "Tall boom",
+      "phantom": false,
+      "patchName": "ALI"
+    },
+    {
+      "id": "in-simmo",
+      "order": 20,
+      "itemId": "mic-simmo",
+      "source": "Simmo – BV",
+      "micOrDi": "Vocal mic",
+      "stand": "Tall boom",
+      "phantom": false,
+      "patchName": "SIMMO"
+    },
+    {
+      "id": "in-hendo",
+      "order": 30,
+      "itemId": "mic-hendo",
+      "source": "Hendo – BV",
+      "micOrDi": "Vocal mic",
+      "stand": "Tall boom",
+      "phantom": false,
+      "patchName": "HENDO"
+    },
+    {
+      "id": "in-shane",
+      "order": 40,
+      "itemId": "mic-shane",
+      "source": "Shane – BV",
+      "micOrDi": "Vocal mic",
+      "stand": "Short boom",
+      "phantom": false,
+      "patchName": "SHANE"
+    },
+    {
+      "id": "in-gtr-amp",
+      "order": 50,
+      "itemId": "amp-guitar",
+      "source": "Guitar",
+      "micOrDi": "Mic on amp",
+      "stand": "Short boom",
+      "phantom": false,
+      "notes": "Or DI from pedal board",
+      "patchName": "GTR JOSH"
+    },
+    {
+      "id": "in-gtr-di",
+      "order": 51,
+      "itemId": "pb-hendo",
+      "source": "Guitar",
+      "micOrDi": "DI from pedal board",
+      "phantom": false,
+      "patchName": "GTR JOSH",
+      "when": [
+        {
+          "option": "backline",
+          "is": "di"
+        }
+      ]
+    },
+    {
+      "id": "in-bass-amp",
+      "order": 60,
+      "itemId": "amp-bass",
+      "source": "Bass",
+      "micOrDi": "DI out from amp",
+      "phantom": false,
+      "patchName": "BASS"
+    },
+    {
+      "id": "in-bass-di",
+      "order": 61,
+      "itemId": "pb-simmo",
+      "source": "Bass",
+      "micOrDi": "DI from pedal board",
+      "phantom": false,
+      "patchName": "BASS",
+      "when": [
+        {
+          "option": "backline",
+          "is": "di"
+        }
+      ]
+    },
+    {
+      "id": "in-drums-l",
+      "order": 70,
+      "itemId": "kit-electric",
+      "source": "Electric kit L",
+      "output": "Main L",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "patchName": "DRUMS L"
+    },
+    {
+      "id": "in-drums-r",
+      "order": 71,
+      "itemId": "kit-electric",
+      "source": "Electric kit R",
+      "output": "Main R",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "patchName": "DRUMS R"
+    },
+    {
+      "id": "in-kick",
+      "order": 72,
+      "itemId": "mic-kick",
+      "source": "Kick",
+      "micOrDi": "Kick mic",
+      "stand": "Short boom",
+      "phantom": false,
+      "patchName": "KICK"
+    },
+    {
+      "id": "in-snare",
+      "order": 73,
+      "itemId": "mic-snare",
+      "source": "Snare",
+      "micOrDi": "Instrument mic",
+      "stand": "Short boom",
+      "phantom": false,
+      "patchName": "SNARE"
+    },
+    {
+      "id": "in-tom1",
+      "order": 74,
+      "itemId": "mic-tom1",
+      "source": "Tom 1",
+      "micOrDi": "Instrument mic",
+      "phantom": false,
+      "notes": "Clip-on"
+    },
+    {
+      "id": "in-tom2",
+      "order": 75,
+      "itemId": "mic-tom2",
+      "source": "Floor tom",
+      "micOrDi": "Instrument mic",
+      "phantom": false,
+      "notes": "Clip-on"
+    },
+    {
+      "id": "in-hihat",
+      "order": 76,
+      "itemId": "mic-hihat",
+      "source": "Hi-hat",
+      "micOrDi": "Condenser",
+      "stand": "Short boom",
+      "phantom": true
+    },
+    {
+      "id": "in-oh-l",
+      "order": 77,
+      "itemId": "mic-oh-l",
+      "source": "Overhead L",
+      "micOrDi": "Condenser",
+      "stand": "Tall boom",
+      "phantom": true,
+      "patchName": "OH L"
+    },
+    {
+      "id": "in-oh-r",
+      "order": 78,
+      "itemId": "mic-oh-r",
+      "source": "Overhead R",
+      "micOrDi": "Condenser",
+      "stand": "Tall boom",
+      "phantom": true,
+      "patchName": "OH R"
+    },
+    {
+      "id": "in-backing-l",
+      "order": 80,
+      "itemId": "spd",
+      "source": "Backing tracks L",
+      "output": "Main L",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "patchName": "BACKING L"
+    },
+    {
+      "id": "in-backing-r",
+      "order": 81,
+      "itemId": "spd",
+      "source": "Backing tracks R",
+      "output": "Main R",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "patchName": "BACKING R"
+    },
+    {
+      "id": "in-click-drum",
+      "order": 90,
+      "itemId": "spd",
+      "source": "Drum click",
+      "output": "DO 1",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "monitorsOnly": true,
+      "patchName": "DRUM CLICK"
+    },
+    {
+      "id": "in-click-gtr",
+      "order": 91,
+      "itemId": "spd",
+      "source": "Guitar click",
+      "output": "DO 2",
+      "micOrDi": "Line / DI",
+      "phantom": false,
+      "monitorsOnly": true,
+      "patchName": "GTR CLICK"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "mon-scott",
+      "person": "Scott",
+      "output": "IEM",
+      "mode": "mono",
+      "sources": [],
+      "notes": "Mix to be filled in."
+    },
+    {
+      "id": "mon-simmo",
+      "person": "Simmo",
+      "output": "IEM",
+      "mode": "stereo",
+      "sources": [
+        "in-click-gtr"
+      ],
+      "notes": "Clicks only so far: add the rest of the mix."
+    },
+    {
+      "id": "mon-hendo",
+      "person": "Hendo",
+      "output": "IEM",
+      "mode": "mono",
+      "sources": [
+        "in-click-gtr"
+      ],
+      "notes": "Clicks only so far: add the rest of the mix."
+    },
+    {
+      "id": "mon-shane",
+      "person": "Shane",
+      "output": "headphone amp",
+      "mode": "stereo",
+      "sources": [
+        "in-click-drum",
+        "in-backing-l",
+        "in-backing-r"
+      ],
+      "notes": "Stereo cable into headphone amp. Clicks only so far: add the rest of the mix."
+    },
+    {
+      "id": "mon-ali",
+      "person": "Ali",
+      "output": "headphone amp",
+      "mode": "stereo",
+      "sources": [],
+      "notes": "Mix to be filled in.",
+      "when": [
+        {
+          "option": "ali",
+          "is": true
+        }
+      ]
+    }
+  ]
+}
