@@ -15,11 +15,11 @@ export type ItemType =
   | 'bass-amp'
   | 'pedal-board'
   | 'keyboard'
-  | 'riser'
   // Instruments › Mics
   | 'vocal-mic'
   | 'instrument-mic'
   | 'di-box'
+  | 'wireless-receiver'
   // Mixer
   | 'mixer'
   | 'laptop'
@@ -29,7 +29,8 @@ export type ItemType =
   | 'sub'
   | 'iem-transmitter'
   | 'headphone-amp'
-  // Connectors (internal)
+  // Connectors & hardware (internal)
+  | 'riser'
   | 'stage-box'
   | 'cable-run'
   | 'converter'
@@ -88,7 +89,6 @@ export interface InputRow {
   /** Which output of multi-output gear, e.g. "DO 1" or "Main L". */
   output?: string;
   micOrDi: string;
-  stand?: string;
   phantom: boolean;
   notes?: string;
   /** Printed as "IEM only, not to FOH" (e.g. clicks). */

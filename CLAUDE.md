@@ -35,10 +35,10 @@ See `SPEC.md` for the features, the data model and the build phases.
 
 ## Domain notes
 - A **stage plot** is a top-down drawing of the stage: musicians, instruments, mics, DIs, wedges/IEMs and power drops, with the audience edge marked.
-- An **input list** is a numbered table: source, mic/DI, stand, phantom power, notes. Sound techs read this first. The number is a running number for that show, not our mixer channel.
+- An **input list** is a numbered table: source, mic/DI, phantom power, notes (no stands). Sound techs read this first. The number is a running number for that show, not our mixer channel.
 - A **monitor plan** says who hears what: per person, IEM/wedge/headphone amp, mono/stereo, and the sources in their mix. When the venue runs sound, they mix our IEMs, so clicks are inputs marked "IEM only, not to FOH".
-- **Show options** replace variants: Kit (Electric kit L/R, or Acoustic: kick, snare, OH L, OH R), Backline (Amps / DI only), Extra drum mics, Guest vocal: Ali.
-- Icons are all drawn top-down, one line weight, no fill. Groups: Instruments (incl. amps; Mics sub-toggle), Mixer, Outputs, Connectors.
+- **Show options** replace variants: Kit (Electric kit L/R, or Acoustic: kick, snare, OH L, OH R), Backline (DI only by default / Amps), Extra drum mics, Guest vocal: Ali.
+- Icons are all drawn top-down, one line weight, no fill. Groups: Instruments (incl. amps; Mics sub-toggle), Mixer, Outputs, Connectors & hardware (riser, stage boxes, cables).
 
 ## Commands
 - `npm install`: install dependencies

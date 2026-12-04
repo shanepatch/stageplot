@@ -22,7 +22,7 @@ The same file is also the band's internal record of its rig: what we bring, and 
    - drag, rotate, resize and label each item
    - a person label on each position (e.g. "SCOTT – lead vox")
 3. An input list table, edited alongside the canvas:
-   - columns: #, Source, Output (for multi-output gear), Mic/DI, Stand, 48V, Notes
+   - columns: #, Source, Output (for multi-output gear), Mic/DI, 48V, Notes (no stands: they add little)
    - `#` is a running number for this show only. **Our Ui24R channel numbers never appear on venue output** (see §6).
    - one item can own several rows (SPD-SX: Main L/R, DO 1, DO 2; an amp: DI and/or mic)
    - reorder rows; mark a row **monitors only** (printed "IEM only, not to FOH"), e.g. clicks
@@ -79,7 +79,7 @@ ShowSettings {
 PlotItem   { id, type, label, person?, x, y, rotation, w, h, when?: Condition[] }
            // group is derived from type (icon registry); x/y/w/h in metres, rotation in degrees
 
-InputRow   { id, order, itemId?, source, output?, micOrDi, stand?, phantom: boolean,
+InputRow   { id, order, itemId?, source, output?, micOrDi, phantom: boolean,
              notes?, monitorsOnly?: boolean, patchName?: string, when?: Condition[] }
            // patchName is the key into the channel map YAML, e.g. "KICK"
 
@@ -96,7 +96,7 @@ Get Go options (seed):
 | Option | Kind | Values |
 |---|---|---|
 | Kit | choice | Electric / Acoustic |
-| Backline | choice | Amps / DI only (pedal-board DI, no amps) |
+| Backline | choice | DI only (default: pedal-board DI) / Amps (optional) |
 | Extra drum mics | toggle | 2 toms + hi-hat (big venues) |
 | Guest vocal: Ali | toggle | Ali's mic, input row and monitor mix |
 
@@ -105,11 +105,11 @@ All icons are drawn in-house as simple **top-down** outlines: one line weight, n
 
 | Group | Items |
 |---|---|
-| Instruments | drum kit, SPD-SX / sample pad, guitar, bass, guitar amp, bass amp, pedal board, keyboard, riser |
-| Instruments › Mics | vocal mic, instrument mic, DI box |
+| Instruments | drum kit, SPD-SX / sample pad, guitar, bass, guitar amp, bass amp, pedal board, keyboard |
+| Instruments › Mics | vocal mic, instrument mic, DI box, wireless mic receiver (line-level output) |
 | Mixer | mixer (Ui24R), laptop/tablet |
 | Outputs | wedge, PA speaker, sub, IEM transmitter, headphone amp |
-| Connectors (internal) | stage box, cable run, converter, power drop |
+| Connectors & hardware (internal) | riser, stage box, cable run, converter, power drop |
 
 ## 6. Channel map (Ui24R patch)
 - The master patch is `thegetgo-channel-map.yaml`, kept in a shared folder (`Drumming/Get Go Shared/`) and versioned. It is used by Stageplot and the Pi fader project. **OPEN:** Shane to save the file there.
@@ -151,9 +151,11 @@ Ui24R auxes (internal; the venue picks its own):
 | Hendo | 3 | mono (L only) |
 | Scott | 5 | mono (L only) |
 | Shane | 7/8 | stereo (stereo cable into a headphone amp) |
-| Ali | 9/10 | stereo (headphone jack) |
+| Ali | 9/10 | stereo IEM |
 
 ## 7. Band
+Get Go defaults: Scott and Ali sing on **wireless mics** (the receivers give line level, no 48V); guitar and bass go **DI from pedal boards**, with amps optional; the kick mic needs **48V**. Everyone's monitor mix gets the backing tracks (FOH too); only Shane (drum click) and Hendo and Simmo (guitar click) get clicks.
+
 - **The Get Go** (no hyphen) · contact: thegetgo.band24@gmail.com
 - Scott Clarke: lead vocals
 - Simon Camponella ("Simmo"): bass, backing vocals

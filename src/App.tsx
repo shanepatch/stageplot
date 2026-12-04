@@ -21,7 +21,7 @@ const GROUP_LABELS: [GroupId, string][] = [
   ['mics', 'Mics'],
   ['mixer', 'Mixer'],
   ['outputs', 'Outputs'],
-  ['connectors', 'Connectors'],
+  ['connectors', 'Connectors & hardware'],
 ];
 
 export function App() {
@@ -126,7 +126,7 @@ export function App() {
           <h2>Input list ({inputs.length})</h2>
           <table>
             <thead>
-              <tr><th>#</th><th>Source</th><th>Output</th><th>Mic/DI</th><th>Stand</th><th>48V</th><th>Notes</th></tr>
+              <tr><th>#</th><th>Source</th><th>Output</th><th>Mic/DI</th><th>48V</th><th>Notes</th></tr>
             </thead>
             <tbody>
               {inputs.map((r) => (
@@ -135,7 +135,6 @@ export function App() {
                   <td>{r.source}</td>
                   <td>{r.output}</td>
                   <td>{r.micOrDi}</td>
-                  <td>{r.stand}</td>
                   <td>{r.phantom ? '48V' : ''}</td>
                   <td>{[r.monitorsOnly ? 'IEM only, not to FOH' : '', r.notes].filter(Boolean).join('. ')}</td>
                 </tr>

@@ -31,12 +31,12 @@
       "kind": "choice",
       "choices": [
         {
-          "id": "amps",
-          "label": "Amps"
-        },
-        {
           "id": "di",
           "label": "DI only"
+        },
+        {
+          "id": "amps",
+          "label": "Amps"
         }
       ]
     },
@@ -54,7 +54,7 @@
   "show": {
     "picks": {
       "kit": "electric",
-      "backline": "amps",
+      "backline": "di",
       "extraDrumMics": false,
       "ali": false
     },
@@ -68,16 +68,6 @@
     "monitors": true
   },
   "items": [
-    {
-      "id": "riser",
-      "type": "riser",
-      "label": "Drum riser",
-      "x": 3.0,
-      "y": 1.1,
-      "rotation": 0,
-      "w": 2.4,
-      "h": 2.0
-    },
     {
       "id": "kit-electric",
       "type": "drum-kit",
@@ -363,7 +353,7 @@
     {
       "id": "mic-scott",
       "type": "vocal-mic",
-      "label": "Scott lead vox",
+      "label": "Scott lead vox (wireless)",
       "person": "SCOTT – lead vox",
       "x": 3.0,
       "y": 3.5,
@@ -374,13 +364,39 @@
     {
       "id": "mic-ali",
       "type": "vocal-mic",
-      "label": "Ali guest vox",
+      "label": "Ali guest vox (wireless)",
       "person": "ALI – guest vox",
       "x": 2.1,
       "y": 3.5,
       "rotation": 0,
       "w": 0.3,
       "h": 0.3,
+      "when": [
+        {
+          "option": "ali",
+          "is": true
+        }
+      ]
+    },
+    {
+      "id": "rx-scott",
+      "type": "wireless-receiver",
+      "label": "Scott wireless receiver",
+      "x": 5.5,
+      "y": 1.0,
+      "rotation": 0,
+      "w": 0.45,
+      "h": 0.25
+    },
+    {
+      "id": "rx-ali",
+      "type": "wireless-receiver",
+      "label": "Ali wireless receiver",
+      "x": 5.5,
+      "y": 1.35,
+      "rotation": 0,
+      "w": 0.45,
+      "h": 0.25,
       "when": [
         {
           "option": "ali",
@@ -413,20 +429,18 @@
     {
       "id": "in-scott",
       "order": 10,
-      "itemId": "mic-scott",
+      "itemId": "rx-scott",
       "source": "Scott – lead vocal",
-      "micOrDi": "Vocal mic",
-      "stand": "Tall boom",
+      "micOrDi": "Wireless mic – line level from receiver",
       "phantom": false,
       "patchName": "SCOTT"
     },
     {
       "id": "in-ali",
       "order": 15,
-      "itemId": "mic-ali",
+      "itemId": "rx-ali",
       "source": "Ali – guest vocal",
-      "micOrDi": "Vocal mic",
-      "stand": "Tall boom",
+      "micOrDi": "Wireless mic – line level from receiver",
       "phantom": false,
       "patchName": "ALI"
     },
@@ -436,7 +450,6 @@
       "itemId": "mic-simmo",
       "source": "Simmo – BV",
       "micOrDi": "Vocal mic",
-      "stand": "Tall boom",
       "phantom": false,
       "patchName": "SIMMO"
     },
@@ -446,7 +459,6 @@
       "itemId": "mic-hendo",
       "source": "Hendo – BV",
       "micOrDi": "Vocal mic",
-      "stand": "Tall boom",
       "phantom": false,
       "patchName": "HENDO"
     },
@@ -456,7 +468,6 @@
       "itemId": "mic-shane",
       "source": "Shane – BV",
       "micOrDi": "Vocal mic",
-      "stand": "Short boom",
       "phantom": false,
       "patchName": "SHANE"
     },
@@ -466,9 +477,7 @@
       "itemId": "amp-guitar",
       "source": "Guitar",
       "micOrDi": "Mic on amp",
-      "stand": "Short boom",
       "phantom": false,
-      "notes": "Or DI from pedal board",
       "patchName": "GTR JOSH"
     },
     {
@@ -536,8 +545,7 @@
       "itemId": "mic-kick",
       "source": "Kick",
       "micOrDi": "Kick mic",
-      "stand": "Short boom",
-      "phantom": false,
+      "phantom": true,
       "patchName": "KICK"
     },
     {
@@ -546,7 +554,6 @@
       "itemId": "mic-snare",
       "source": "Snare",
       "micOrDi": "Instrument mic",
-      "stand": "Short boom",
       "phantom": false,
       "patchName": "SNARE"
     },
@@ -574,7 +581,6 @@
       "itemId": "mic-hihat",
       "source": "Hi-hat",
       "micOrDi": "Condenser",
-      "stand": "Short boom",
       "phantom": true
     },
     {
@@ -583,7 +589,6 @@
       "itemId": "mic-oh-l",
       "source": "Overhead L",
       "micOrDi": "Condenser",
-      "stand": "Tall boom",
       "phantom": true,
       "patchName": "OH L"
     },
@@ -593,7 +598,6 @@
       "itemId": "mic-oh-r",
       "source": "Overhead R",
       "micOrDi": "Condenser",
-      "stand": "Tall boom",
       "phantom": true,
       "patchName": "OH R"
     },
@@ -646,8 +650,11 @@
       "person": "Scott",
       "output": "IEM",
       "mode": "mono",
-      "sources": [],
-      "notes": "Mix to be filled in."
+      "sources": [
+        "in-backing-l",
+        "in-backing-r"
+      ],
+      "notes": "Remaining mix as required."
     },
     {
       "id": "mon-simmo",
@@ -655,9 +662,11 @@
       "output": "IEM",
       "mode": "stereo",
       "sources": [
-        "in-click-gtr"
+        "in-click-gtr",
+        "in-backing-l",
+        "in-backing-r"
       ],
-      "notes": "Clicks only so far: add the rest of the mix."
+      "notes": "Remaining mix as required."
     },
     {
       "id": "mon-hendo",
@@ -665,9 +674,11 @@
       "output": "IEM",
       "mode": "mono",
       "sources": [
-        "in-click-gtr"
+        "in-click-gtr",
+        "in-backing-l",
+        "in-backing-r"
       ],
-      "notes": "Clicks only so far: add the rest of the mix."
+      "notes": "Remaining mix as required."
     },
     {
       "id": "mon-shane",
@@ -679,15 +690,18 @@
         "in-backing-l",
         "in-backing-r"
       ],
-      "notes": "Stereo cable into headphone amp. Clicks only so far: add the rest of the mix."
+      "notes": "Stereo cable into headphone amp. Remaining mix as required."
     },
     {
       "id": "mon-ali",
       "person": "Ali",
-      "output": "headphone amp",
+      "output": "IEM",
       "mode": "stereo",
-      "sources": [],
-      "notes": "Mix to be filled in.",
+      "sources": [
+        "in-backing-l",
+        "in-backing-r"
+      ],
+      "notes": "Remaining mix as required.",
       "when": [
         {
           "option": "ali",

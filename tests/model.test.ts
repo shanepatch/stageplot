@@ -51,6 +51,7 @@ describe('show options', () => {
     const amps = visibleInputs(getGo({ backline: 'amps' })).filter((r) => r.patchName === 'GTR JOSH');
     const di = visibleInputs(getGo({ backline: 'di' })).filter((r) => r.patchName === 'GTR JOSH');
     expect(amps.map((r) => r.micOrDi)).toEqual(['Mic on amp']);
+    expect(visibleInputs(getGo()).find((r) => r.patchName === 'GTR JOSH')?.micOrDi).toBe('DI from pedal board');
     expect(di.map((r) => r.micOrDi)).toEqual(['DI from pedal board']);
     expect(visibleItems(getGo({ backline: 'di' })).some((i) => i.type === 'guitar-amp')).toBe(false);
   });
@@ -113,7 +114,7 @@ describe('conditions and defaults', () => {
   });
 
   it('default picks: first choice, toggles off', () => {
-    expect(defaultPicks(getGo())).toEqual({ kit: 'electric', backline: 'amps', extraDrumMics: false, ali: false });
+    expect(defaultPicks(getGo())).toEqual({ kit: 'electric', backline: 'di', extraDrumMics: false, ali: false });
   });
 });
 
@@ -136,5 +137,35 @@ describe('files', () => {
     const result = validateProject(bad);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.errors[0]).toMatch(/missing item "nope"/);
+  });
+});
+
+describe('Get Go defaults (Shane, 4 Dec 2026)', () => {
+  it('no amps by default; riser is not an instrument', () => {
+    const items = visibleItems(getGo());
+    expect(items.some((i) => i.type === 'guitar-amp' || i.type === 'bass-amp')).toBe(false);
+    expect(items.some((i) => i.type === 'riser')).toBe(false);
+  });
+
+  it('Scott and Ali are wireless, line level', () => {
+    const rows = visibleInputs(getGo({ ali: true })).filter((r) => r.patchName === 'SCOTT' || r.patchName === 'ALI');
+    expect(rows).toHaveLength(2);
+    expect(rows.every((r) => /line level/.test(r.micOrDi) && !r.phantom)).toBe(true);
+  });
+
+  it('kick mic gets 48V', () => {
+    expect(visibleInputs(getGo({ kit: 'acoustic' })).find((r) => r.patchName === 'KICK')?.phantom).toBe(true);
+  });
+
+  it('everyone gets backing tracks; only some get clicks', () => {
+    const mixes = visibleMonitors(getGo({ ali: true }));
+    expect(mixes).toHaveLength(5);
+    for (const m of mixes) expect(m.sources).toEqual(expect.arrayContaining(['in-backing-l', 'in-backing-r']));
+    const clicks = (who: string) => mixes.find((m) => m.person === who)!.sources.filter((s) => s.startsWith('in-click'));
+    expect(clicks('Shane')).toEqual(['in-click-drum']);
+    expect(clicks('Hendo')).toEqual(['in-click-gtr']);
+    expect(clicks('Simmo')).toEqual(['in-click-gtr']);
+    expect(clicks('Scott')).toEqual([]);
+    expect(mixes.find((m) => m.person === 'Ali')).toMatchObject({ output: 'IEM', mode: 'stereo' });
   });
 });
