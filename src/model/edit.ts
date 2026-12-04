@@ -56,7 +56,10 @@ export function addItem(project: Project, type: ItemType, id = newId(type)): { p
     w: info.w,
     h: info.h,
   };
-  return { project: { ...project, items: [...project.items, item] }, id: item.id };
+  // Make sure the new item is visible: switch its group (and Instruments, for Mics) on.
+  const groups = { ...project.show.groups, [info.group]: true };
+  if (info.group === 'mics') groups.instruments = true;
+  return { project: { ...project, show: { ...project.show, groups }, items: [...project.items, item] }, id: item.id };
 }
 
 /** Delete an item, its linked input rows, and those rows in any monitor mix. */

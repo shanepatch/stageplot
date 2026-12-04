@@ -37,11 +37,14 @@ button:disabled { opacity: 0.4; }
 .audience-edge { stroke: #222; stroke-width: 5px; vector-effect: non-scaling-stroke; }
 .audience-label { font-size: 0.2px; font-weight: 700; letter-spacing: 0.06px; fill: #222; }
 .side-label, .dims-label { font-size: 0.11px; fill: #777; }
-.item-body { fill: #fff; fill-opacity: 0.85; stroke: #222; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: move; }
-.item-front { stroke: #222; stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.icon { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linejoin: round; stroke-linecap: round; }
+/* vector-effect isn't inherited, so it goes on each shape. */
+.icon * { vector-effect: non-scaling-stroke; }
+.stage .icon { pointer-events: none; }
+.item-hit { fill: transparent; stroke: none; cursor: move; }
 .item-label { font-size: 0.11px; fill: #222; cursor: move; }
 .item-person { font-size: 0.11px; font-weight: 700; fill: #222; cursor: move; }
-.item.selected .item-body { stroke: #1565c0; }
+.item.selected .icon { stroke: #1565c0; }
 .selection { fill: none; stroke: #1565c0; stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 .handle-stem { stroke: #1565c0; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .handle { fill: #fff; stroke: #1565c0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: grab; }
@@ -57,3 +60,12 @@ button:disabled { opacity: 0.4; }
 .hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
 .danger { color: #b00020; }
 tr.linked td { background: #e3f0ff; }
+
+/* Palette */
+.palette { display: grid; gap: 10px; }
+.palette h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }
+.palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.palette-grid button { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; font-size: 0.75rem; line-height: 1.15; background: #fff; border: 1px solid var(--line); border-radius: 6px; min-height: 64px; cursor: pointer; }
+.palette-grid button:hover { border-color: #1565c0; }
+.palette .hidden-note { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.icon-preview .icon { stroke-width: 1.2px; }

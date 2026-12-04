@@ -13,8 +13,8 @@ export interface ItemTypeInfo {
 export const ITEM_TYPES: Record<ItemType, ItemTypeInfo> = {
   'drum-kit': { name: 'Drum kit', group: 'instruments', w: 1.6, h: 1.4 },
   'sample-pad': { name: 'Sample pad (SPD-SX)', group: 'instruments', w: 0.4, h: 0.3 },
-  guitar: { name: 'Guitar', group: 'instruments', w: 0.4, h: 1.0 },
-  bass: { name: 'Bass', group: 'instruments', w: 0.4, h: 1.2 },
+  guitar: { name: 'Guitar', group: 'instruments', w: 1.0, h: 0.4 },
+  bass: { name: 'Bass', group: 'instruments', w: 1.2, h: 0.4 },
   'guitar-amp': { name: 'Guitar amp', group: 'instruments', w: 0.7, h: 0.3 },
   'bass-amp': { name: 'Bass amp', group: 'instruments', w: 0.6, h: 0.5 },
   'pedal-board': { name: 'Pedal board', group: 'instruments', w: 0.7, h: 0.35 },

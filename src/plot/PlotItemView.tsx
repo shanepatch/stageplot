@@ -1,8 +1,8 @@
-// One item on the stage. Until the outline icons land (milestone 3) an item is
-// drawn as its footprint rectangle. The label and person stay upright below it
+// One item on the stage: its top-down icon plus a grab area. The label and person stay upright below it
 // whatever the rotation, so they are always readable.
 
 import type { PlotItem } from '../model/types';
+import { ItemIcon } from '../icons/shapes';
 import { halfExtentY } from './geometry';
 
 const HANDLE = 0.09; // handle size in metres
@@ -23,9 +23,9 @@ export function PlotItemView({ item, selected, onBodyDown, onRotateDown, onResiz
   return (
     <g className={selected ? 'item selected' : 'item'}>
       <g transform={`translate(${x} ${y}) rotate(${rotation})`}>
-        <rect className="item-body" x={-w / 2} y={-h / 2} width={w} height={h} onPointerDown={onBodyDown} />
-        {/* Small tick on the item's "front" edge, so rotation is visible. */}
-        <line className="item-front" x1={-w / 4} y1={h / 2} x2={w / 4} y2={h / 2} />
+        <ItemIcon type={item.type} w={w} h={h} />
+        {/* Invisible footprint on top of the icon: the whole area is grabbable. */}
+        <rect className="item-hit" x={-w / 2} y={-h / 2} width={w} height={h} onPointerDown={onBodyDown} />
         {selected && (
           <>
             <rect className="selection" x={-w / 2 - 0.04} y={-h / 2 - 0.04} width={w + 0.08} height={h + 0.08} />

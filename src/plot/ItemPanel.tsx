@@ -1,11 +1,11 @@
 // Side panel: edit the selected item, or (with nothing selected) the stage
-// size and adding new items. Text and number edits use begin/preview/end, so
+// size and the item palette. Text and number edits use begin/preview/end, so
 // typing a label is one undo step, not one per keystroke.
 
-import { useState } from 'react';
 import { addItem, deleteItem, moveItem, normaliseRotation, resizeItem, setStageSize, updateItem } from '../model/edit';
 import { newId } from '../model/project';
-import type { ItemType, Project } from '../model/types';
+import type { Project } from '../model/types';
+import { Palette } from './Palette';
 import { ITEM_TYPES } from '../icons/registry';
 
 interface Props {
@@ -20,7 +20,6 @@ interface Props {
 
 export function ItemPanel({ project, selectedId, onSelect, commit, begin, preview, end }: Props) {
   const item = project.items.find((i) => i.id === selectedId);
-  const [newType, setNewType] = useState<ItemType>('vocal-mic');
 
   // Props for an input edited as one undo step.
   const editing = { onFocus: begin, onBlur: end };
@@ -44,24 +43,14 @@ export function ItemPanel({ project, selectedId, onSelect, commit, begin, previe
         </div>
 
         <h2>Add an item</h2>
-        <div className="row">
-          <select value={newType} onChange={(e) => setNewType(e.target.value as ItemType)}>
-            {Object.entries(ITEM_TYPES).map(([type, info]) => (
-              <option key={type} value={type}>
-                {info.name}
-              </option>
-            ))}
-          </select>
-          <button
-            onClick={() => {
-              const id = newId(newType);
-              commit((p) => addItem(p, newType, id).project);
-              onSelect(id);
-            }}
-          >
-            Add
-          </button>
-        </div>
+        <Palette
+          show={project.show}
+          onAdd={(type) => {
+            const id = newId(type);
+            commit((p) => addItem(p, type, id).project);
+            onSelect(id);
+          }}
+        />
         <p className="hint">Tap an item to edit it. Drag to move, use the round handle to rotate and the square one to resize.</p>
       </aside>
     );

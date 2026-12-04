@@ -75,3 +75,15 @@ describe('geometry', () => {
     expect(angleTo(item, 3, 2)).toBeCloseTo(90);
   });
 });
+
+describe('adding from the palette', () => {
+  it('switches a hidden group back on', () => {
+    const p = getGo();
+    p.show.groups.outputs = false;
+    expect(addItem(p, 'wedge').project.show.groups.outputs).toBe(true);
+    p.show.groups.instruments = false;
+    p.show.groups.mics = false;
+    const g = addItem(p, 'vocal-mic').project.show.groups;
+    expect(g.instruments && g.mics).toBe(true);
+  });
+});

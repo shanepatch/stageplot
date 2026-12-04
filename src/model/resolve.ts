@@ -8,7 +8,7 @@
 // remove the vocal channels from the venue's input list.
 
 import { groupOf } from '../icons/registry';
-import type { Condition, InputRow, MonitorMix, Picks, PlotItem, Project, ShowSettings } from './types';
+import type { Condition, GroupId, InputRow, MonitorMix, Picks, PlotItem, Project, ShowSettings } from './types';
 
 export function conditionsMet(when: Condition[] | undefined, picks: Picks): boolean {
   if (!when) return true;
@@ -20,11 +20,14 @@ export function itemInShow(item: PlotItem, show: ShowSettings): boolean {
   return conditionsMet(item.when, show.picks);
 }
 
-export function groupVisible(item: PlotItem, show: ShowSettings): boolean {
-  const group = groupOf(item.type);
+export function groupShown(group: GroupId, show: ShowSettings): boolean {
   // Mics is a sub-toggle of Instruments.
   if (group === 'mics') return show.groups.instruments && show.groups.mics;
   return show.groups[group];
+}
+
+export function groupVisible(item: PlotItem, show: ShowSettings): boolean {
+  return groupShown(groupOf(item.type), show);
 }
 
 /** Items to draw on the plot for this show. */
