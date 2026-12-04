@@ -8,6 +8,7 @@
 
 import type { ReactElement } from 'react';
 import type { ItemType } from '../model/types';
+import { drumKit, electricBass, electricGuitar } from './instruments';
 
 type Draw = (w: number, h: number) => ReactElement;
 
@@ -17,24 +18,7 @@ const box = (w: number, h: number, r = 0) => <rect x={-w / 2} y={-h / 2} width={
 const knob = (x: number, y: number, r: number) => <circle cx={x} cy={y} r={r} />;
 
 const ICONS: Record<ItemType, Draw> = {
-  // A drum kit from above: kick in the middle, toms and cymbals around it,
-  // throne at the back.
-  'drum-kit': (w, h) => {
-    const s = Math.min(w, h);
-    return (
-      <>
-        <rect x={-w * 0.12} y={-h * 0.05} width={w * 0.24} height={h * 0.32} rx={s * 0.02} />
-        <circle cx={-w * 0.24} cy={h * 0.12} r={s * 0.12} />
-        <circle cx={-w * 0.4} cy={-h * 0.02} r={s * 0.09} />
-        <circle cx={-w * 0.1} cy={-h * 0.22} r={s * 0.09} />
-        <circle cx={w * 0.12} cy={-h * 0.22} r={s * 0.09} />
-        <circle cx={w * 0.3} cy={h * 0.12} r={s * 0.14} />
-        <circle cx={-w * 0.34} cy={-h * 0.32} r={s * 0.13} />
-        <circle cx={w * 0.34} cy={-h * 0.28} r={s * 0.15} />
-        <circle cx={0} cy={-h * 0.42} r={s * 0.07} />
-      </>
-    );
-  },
+  'drum-kit': drumKit,
   // Pad with a 3 x 3 grid of pads.
   'sample-pad': (w, h) => {
     const pads = [];
@@ -48,31 +32,8 @@ const ICONS: Record<ItemType, Draw> = {
       </>
     );
   },
-  // Guitar lying flat: body on the left, neck and headstock to the right.
-  guitar: (w, h) => (
-    <>
-      <path
-        d={`M ${-w * 0.08} ${-h * 0.18}
-            C ${-w * 0.14} ${-h * 0.5}, ${-w * 0.5} ${-h * 0.5}, ${-w * 0.5} 0
-            C ${-w * 0.5} ${h * 0.5}, ${-w * 0.14} ${h * 0.5}, ${-w * 0.08} ${h * 0.18} Z`}
-      />
-      <rect x={-w * 0.08} y={-h * 0.07} width={w * 0.44} height={h * 0.14} />
-      <rect x={w * 0.36} y={-h * 0.12} width={w * 0.14} height={h * 0.24} />
-      <circle cx={-w * 0.28} cy={0} r={Math.min(w, h) * 0.08} />
-    </>
-  ),
-  // Bass: like the guitar but a longer neck.
-  bass: (w, h) => (
-    <>
-      <path
-        d={`M ${-w * 0.18} ${-h * 0.18}
-            C ${-w * 0.22} ${-h * 0.5}, ${-w * 0.5} ${-h * 0.5}, ${-w * 0.5} 0
-            C ${-w * 0.5} ${h * 0.5}, ${-w * 0.22} ${h * 0.5}, ${-w * 0.18} ${h * 0.18} Z`}
-      />
-      <rect x={-w * 0.18} y={-h * 0.06} width={w * 0.56} height={h * 0.12} />
-      <rect x={w * 0.38} y={-h * 0.11} width={w * 0.12} height={h * 0.22} />
-    </>
-  ),
+  guitar: electricGuitar,
+  bass: electricBass,
   // Combo amp from above: cabinet, carry handle, front edge doubled.
   'guitar-amp': (w, h) => (
     <>
