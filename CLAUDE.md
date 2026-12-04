@@ -34,7 +34,7 @@ See `SPEC.md` for the features, the data model and the build phases.
 - The channel map lives outside this repo, in `Drumming/Get Go Shared/thegetgo-channel-map.yaml`, shared with the Pi fader project.
 
 ## Domain notes
-- A **stage plot** is a top-down drawing of the stage: musicians, instruments, mics, DIs, wedges/IEMs and power drops, with the audience edge marked.
+- A **stage plot** is a top-down drawing of the stage: musicians, instruments, mics, DIs, FOH speakers and subs, with the audience edge marked. Personal IEM gear is not drawn.
 - An **input list** is a numbered table: source, mic/DI, phantom power, notes (no stands). Sound techs read this first. The number is a running number for that show, not our mixer channel.
 - A **monitor plan** says who hears what: per person, IEM/wedge/headphone amp, mono/stereo, and the sources in their mix. When the venue runs sound, they mix our IEMs, so clicks are inputs marked "IEM only, not to FOH".
 - **Show options** replace variants: Kit (Electric kit L/R, or Acoustic: kick, snare, OH L, OH R), Backline (DI only by default / Amps), Extra drum mics, Guest vocal: Ali.

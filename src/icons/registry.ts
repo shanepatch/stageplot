@@ -39,7 +39,6 @@ export const ITEM_TYPES: Record<ItemType, ItemTypeInfo> = {
   'stage-box': { name: 'Stage box', group: 'connectors', w: 0.4, h: 0.3 },
   'cable-run': { name: 'Cable run', group: 'connectors', w: 1.0, h: 0.05 },
   converter: { name: 'Converter', group: 'connectors', w: 0.15, h: 0.1 },
-  'power-drop': { name: 'Power drop', group: 'connectors', w: 0.2, h: 0.2 },
 };
 
 export function groupOf(type: ItemType): GroupId {

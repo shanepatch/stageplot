@@ -33,8 +33,7 @@ export type ItemType =
   | 'riser'
   | 'stage-box'
   | 'cable-run'
-  | 'converter'
-  | 'power-drop';
+  | 'converter';
 
 /** A per-show switch, e.g. Kit (choice) or Guest vocal: Ali (toggle). */
 export interface OptionDef {

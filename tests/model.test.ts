@@ -169,3 +169,14 @@ describe('Get Go defaults (Shane, 4 Dec 2026)', () => {
     expect(mixes.find((m) => m.person === 'Ali')).toMatchObject({ output: 'IEM', mode: 'stereo' });
   });
 });
+
+describe('Outputs on the plot (Shane, 4 Dec 2026)', () => {
+  it('FOH L/R and subs show with Outputs on; no personal monitor gear or power drops', () => {
+    const types = visibleItems(getGo({}, { outputs: true, connectors: true })).map((i) => i.type);
+    expect(types.filter((t) => t === 'pa-speaker')).toHaveLength(2);
+    expect(types.filter((t) => t === 'sub')).toHaveLength(2);
+    expect(types).not.toContain('headphone-amp');
+    expect(types).not.toContain('iem-transmitter');
+    expect(visibleItems(getGo({}, { outputs: false })).some((i) => i.type === 'pa-speaker')).toBe(false);
+  });
+});

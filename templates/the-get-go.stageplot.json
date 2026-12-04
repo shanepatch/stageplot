@@ -123,16 +123,6 @@
       "h": 0.3
     },
     {
-      "id": "hp-shane",
-      "type": "headphone-amp",
-      "label": "Shane headphone amp",
-      "x": 3.8,
-      "y": 1.9,
-      "rotation": 0,
-      "w": 0.15,
-      "h": 0.1
-    },
-    {
       "id": "mic-kick",
       "type": "instrument-mic",
       "label": "Kick",
@@ -415,14 +405,44 @@
       "h": 0.4
     },
     {
-      "id": "power-back",
-      "type": "power-drop",
-      "label": "Power",
-      "x": 3.0,
-      "y": 0.15,
+      "id": "foh-l",
+      "type": "pa-speaker",
+      "label": "FOH L",
+      "x": 0.4,
+      "y": 3.7,
       "rotation": 0,
-      "w": 0.2,
-      "h": 0.2
+      "w": 0.5,
+      "h": 0.45
+    },
+    {
+      "id": "foh-r",
+      "type": "pa-speaker",
+      "label": "FOH R",
+      "x": 5.6,
+      "y": 3.7,
+      "rotation": 0,
+      "w": 0.5,
+      "h": 0.45
+    },
+    {
+      "id": "sub-l",
+      "type": "sub",
+      "label": "Sub L",
+      "x": 0.4,
+      "y": 3.05,
+      "rotation": 0,
+      "w": 0.6,
+      "h": 0.7
+    },
+    {
+      "id": "sub-r",
+      "type": "sub",
+      "label": "Sub R",
+      "x": 5.6,
+      "y": 3.05,
+      "rotation": 0,
+      "w": 0.6,
+      "h": 0.7
     }
   ],
   "inputs": [
