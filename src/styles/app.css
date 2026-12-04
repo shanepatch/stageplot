@@ -21,3 +21,39 @@ table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 th { font-weight: 600; }
 h2 { font-size: 1rem; margin: 0 0 6px; }
+
+/* Workspace: canvas + side panel; panel drops below on narrow screens. */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-bottom: 24px; align-items: start; }
+@media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+.toolbar .divider { height: 24px; align-self: center; }
+button:disabled { opacity: 0.4; }
+
+/* Stage canvas. Sizes are in metres because the viewBox is in metres. */
+.stage { width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; border: 1px solid var(--line); background: #fafafa; }
+.stage text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.stage-floor { fill: #fff; }
+.stage-grid line { stroke: #e6e6e6; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.stage-outline { fill: none; stroke: #222; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.audience-edge { stroke: #222; stroke-width: 5px; vector-effect: non-scaling-stroke; }
+.audience-label { font-size: 0.2px; font-weight: 700; letter-spacing: 0.06px; fill: #222; }
+.side-label, .dims-label { font-size: 0.11px; fill: #777; }
+.item-body { fill: #fff; fill-opacity: 0.85; stroke: #222; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: move; }
+.item-front { stroke: #222; stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.item-label { font-size: 0.11px; fill: #222; cursor: move; }
+.item-person { font-size: 0.11px; font-weight: 700; fill: #222; cursor: move; }
+.item.selected .item-body { stroke: #1565c0; }
+.selection { fill: none; stroke: #1565c0; stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.handle-stem { stroke: #1565c0; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.handle { fill: #fff; stroke: #1565c0; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: grab; }
+
+/* Side panel */
+.panel { border: 1px solid var(--line); padding: 12px; display: grid; gap: 10px; align-content: start; }
+.panel h2 { margin: 0; }
+.panel label { display: grid; gap: 2px; font-size: 0.85rem; color: var(--muted); }
+.panel input, .panel select { font-size: 1rem; padding: 4px 6px; min-height: 32px; width: 100%; box-sizing: border-box; }
+.panel .row { display: flex; gap: 8px; align-items: end; }
+.panel .row > * { flex: 1; }
+.panel button { min-height: 36px; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.danger { color: #b00020; }
+tr.linked td { background: #e3f0ff; }

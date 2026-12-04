@@ -1,14 +1,18 @@
-// Milestone 1 shell: file handling, show options and plain tables that prove
-// the model works. The stage canvas replaces the items table in milestone 2.
+// App layout: toolbar, show options, then the stage canvas with its side panel,
+// then the input list and monitor plan (proper editors arrive in milestone 4,
+// the proper show panel in milestone 5).
 
 import { useEffect, useState } from 'react';
 import template from '../templates/the-get-go.stageplot.json';
 import { newProject, validateProject } from './model/project';
+import { deleteItem, moveItem } from './model/edit';
+import { useProjectHistory } from './model/history';
 import { visibleInputs, visibleItems, visibleMonitors } from './model/resolve';
 import type { GroupId, Project } from './model/types';
-import { ITEM_TYPES } from './icons/registry';
 import { forgetCurrentFile, openProjectFile, saveProjectFile } from './io/files';
 import { loadAutosave, writeAutosave } from './io/autosave';
+import { StageCanvas } from './plot/StageCanvas';
+import { ItemPanel } from './plot/ItemPanel';
 
 function loadTemplate(): Project {
   const result = validateProject(structuredClone(template));
@@ -24,21 +28,81 @@ const GROUP_LABELS: [GroupId, string][] = [
   ['connectors', 'Connectors & hardware'],
 ];
 
+const NUDGE_M = 0.05;
+
 export function App() {
-  const [project, setProject] = useState<Project>(() => loadAutosave() ?? loadTemplate());
+  const history = useProjectHistory(() => loadAutosave() ?? loadTemplate());
+  const { project, commit, reset, begin, preview, end, undo, redo } = history;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
 
   useEffect(() => writeAutosave(project), [project]);
 
+  const items = visibleItems(project);
+  const inputs = visibleInputs(project);
+  const monitors = visibleMonitors(project);
+  const sourceName = new Map(inputs.map((r) => [r.id, r.source]));
+
+  // Drop the selection if the item is hidden by a show option or deleted.
+  useEffect(() => {
+    if (selectedId && !items.some((i) => i.id === selectedId)) setSelectedId(null);
+  }, [items, selectedId]);
+
+  // Keyboard: Delete, arrow nudges, undo/redo, Escape. Ignored while typing in a field.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement;
+      if (t.closest('input, select, textarea')) return;
+      const mod = e.metaKey || e.ctrlKey;
+      if (mod && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+        return;
+      }
+      if (mod && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redo();
+        return;
+      }
+      if (!selectedId) return;
+      if (e.key === 'Escape') setSelectedId(null);
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        commit((p) => deleteItem(p, selectedId));
+        setSelectedId(null);
+      }
+      const step = e.shiftKey ? 0.5 : NUDGE_M;
+      const moves: Record<string, [number, number]> = {
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, -step],
+        ArrowDown: [0, step],
+      };
+      const move = moves[e.key];
+      if (move) {
+        e.preventDefault();
+        commit((p) => {
+          const item = p.items.find((i) => i.id === selectedId);
+          return item ? moveItem(p, item.id, item.x + move[0], item.y + move[1]) : p;
+        });
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedId, commit, undo, redo]);
+
   const replaceProject = (p: Project) => {
     forgetCurrentFile();
-    setProject(p);
+    setSelectedId(null);
+    reset(p);
   };
 
   async function handleOpen() {
     const result = await openProjectFile();
     if (result.ok) {
-      setProject(result.project);
+      setSelectedId(null);
+      reset(result.project);
       setMessage(`Opened "${result.project.name}".`);
     } else if (!('cancelled' in result)) {
       setMessage('Could not open that file: ' + result.errors.join(' '));
@@ -50,14 +114,9 @@ export function App() {
   }
 
   const setPick = (option: string, value: string | boolean) =>
-    setProject((p) => ({ ...p, show: { ...p.show, picks: { ...p.show.picks, [option]: value } } }));
+    commit((p) => ({ ...p, show: { ...p.show, picks: { ...p.show.picks, [option]: value } } }));
   const setGroup = (group: GroupId, on: boolean) =>
-    setProject((p) => ({ ...p, show: { ...p.show, groups: { ...p.show.groups, [group]: on } } }));
-
-  const items = visibleItems(project);
-  const inputs = visibleInputs(project);
-  const monitors = visibleMonitors(project);
-  const sourceName = new Map(inputs.map((r) => [r.id, r.source]));
+    commit((p) => ({ ...p, show: { ...p.show, groups: { ...p.show.groups, [group]: on } } }));
 
   return (
     <div className="app">
@@ -68,6 +127,9 @@ export function App() {
         <button onClick={handleOpen}>Open…</button>
         <button onClick={() => handleSave(false)}>Save</button>
         <button onClick={() => handleSave(true)}>Save as…</button>
+        <span className="divider" />
+        <button onClick={undo} disabled={!history.canUndo} title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button onClick={redo} disabled={!history.canRedo} title="Redo (Shift+Ctrl/Cmd+Z)">Redo</button>
         <span className="message">{message}</span>
       </header>
 
@@ -101,27 +163,34 @@ export function App() {
           <input
             type="checkbox"
             checked={project.show.monitors}
-            onChange={(e) => setProject((p) => ({ ...p, show: { ...p.show, monitors: e.target.checked } }))}
+            onChange={(e) => commit((p) => ({ ...p, show: { ...p.show, monitors: e.target.checked } }))}
           />{' '}
           Monitors
         </label>
       </section>
 
-      <main className="tables">
-        <section>
-          <h2>On stage ({items.length})</h2>
-          <table>
-            <thead>
-              <tr><th>Item</th><th>Type</th><th>Person</th></tr>
-            </thead>
-            <tbody>
-              {items.map((i) => (
-                <tr key={i.id}><td>{i.label}</td><td>{ITEM_TYPES[i.type].name}</td><td>{i.person}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+      <div className="workspace">
+        <StageCanvas
+          project={project}
+          items={items}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          begin={begin}
+          preview={preview}
+          end={end}
+        />
+        <ItemPanel
+          project={project}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          commit={commit}
+          begin={begin}
+          preview={preview}
+          end={end}
+        />
+      </div>
 
+      <main className="tables">
         <section>
           <h2>Input list ({inputs.length})</h2>
           <table>
@@ -130,7 +199,7 @@ export function App() {
             </thead>
             <tbody>
               {inputs.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className={r.itemId && r.itemId === selectedId ? 'linked' : undefined}>
                   <td>{r.line}</td>
                   <td>{r.source}</td>
                   <td>{r.output}</td>
